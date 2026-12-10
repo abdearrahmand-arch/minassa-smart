@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minassa — Café · Restaurant · Hôtel | Fquih Ben Salah</title>
+<meta name="description" content="Minassa, café-restaurant-hôtel à Fquih Ben Salah, en face de Marjane. Menu en DH, commande COD, réservation et assistant IA.">
+<style>
+:root{--green:#164B37;--green2:#0E3527;--sage:#CFDFBB;--cream:#FAF7F0;--sand:#EFE6D4;--gold:#C39A4A;--ink:#1C2420;--muted:#64706A;--line:#E3DCCB;--white:#fff;--red:#B3402E;--radius:18px;--shadow:0 18px 45px rgba(22,75,55,.14)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
+[dir=rtl] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1200px,92%);margin:auto}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.01em}
+.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.72rem;font-weight:700;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--green);color:#fff;padding:.85rem 1.5rem;border-radius:999px;font-weight:650;transition:.25s;border:1px solid var(--green)}
+.btn:hover{background:var(--green2);transform:translateY(-2px)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#221A08}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.65)}
+.btn.ghost:hover{background:rgba(255,255,255,.14)}
+.btn.light{background:#fff;color:var(--green);border-color:var(--line)}
+.btn svg,.icon{width:19px;height:19px;flex:none}
+header{position:sticky;top:0;z-index:60;background:rgba(250,247,240,.96);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:1.4rem;padding:.85rem 0}
+.logo{display:flex;align-items:center;gap:.7rem;margin-inline-end:auto}
+.logo-mark{width:44px;height:44px;border-radius:13px;background:var(--green);color:var(--sage);display:grid;place-items:center;font-family:Georgia,serif;font-size:1.45rem}
+.logo b{font-family:Georgia,serif;font-size:1.35rem;color:var(--green);display:block;line-height:1}
+.logo small{color:var(--muted);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase}
+.nav nav{display:flex;gap:1.3rem;font-weight:600;font-size:.95rem}
+.nav nav a:hover{color:var(--gold)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.lang button{padding:.42rem .8rem;font-weight:700;font-size:.85rem;color:var(--muted)}
+.lang button.on{background:var(--green);color:#fff}
+.cart-btn{position:relative;width:46px;height:46px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center}
+.cart-btn span{position:absolute;top:-4px;inset-inline-end:-4px;background:var(--gold);color:#221A08;font-size:.7rem;font-weight:800;min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;padding:0 4px}
+.hero{position:relative;color:#fff;overflow:hidden;background:var(--green2)}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.48}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,38,27,.92),rgba(10,38,27,.55) 55%,rgba(10,38,27,.18))}
+[dir=rtl] .hero .shade{background:linear-gradient(-90deg,rgba(10,38,27,.92),rgba(10,38,27,.55) 55%,rgba(10,38,27,.18))}
+.hero-in{position:relative;padding:6.2rem 0 5.4rem;max-width:680px}
+.hero h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.04;margin:.7rem 0 1rem}
+.hero h1 em{color:var(--sage);font-style:italic}
+.hero p{font-size:1.12rem;color:#E9EFE4;max-width:560px}
+.hero-cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
+.hero-meta{display:flex;gap:1.6rem;flex-wrap:wrap;margin-top:2.6rem;font-size:.9rem;color:#DCE8D5}
+.hero-meta b{color:#fff;font-size:1.15rem;display:block}
+.marquee{background:var(--green);color:var(--sage);overflow:hidden;padding:.65rem 0;font-weight:650;letter-spacing:.06em;font-size:.85rem;text-transform:uppercase}
+.marquee div{display:flex;gap:3rem;white-space:nowrap;animation:scroll 26s linear infinite;width:max-content}
+@keyframes scroll{to{transform:translateX(-50%)}}
+section{padding:4.6rem 0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:2rem;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(1.9rem,4vw,2.7rem);color:var(--green);margin-top:.4rem}
+.sec-head p{color:var(--muted);max-width:520px}
+.values{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:-2.4rem;position:relative;z-index:2}
+.value{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;box-shadow:var(--shadow)}
+.value .ic{width:44px;height:44px;border-radius:12px;background:var(--sage);color:var(--green);display:grid;place-items:center;margin-bottom:.8rem}
+.value h3{color:var(--green);font-size:1.05rem;margin-bottom:.25rem}
+.value p{color:var(--muted);font-size:.9rem}
+.tools{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-bottom:1.2rem}
+.search{flex:1;min-width:220px;display:flex;align-items:center;gap:.6rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.75rem 1.1rem}
+.search input{border:0;outline:0;flex:1;background:none}
+.search svg{width:18px;height:18px;color:var(--muted)}
+select.sort{background:#fff;border:1px solid var(--line);border-radius:999px;padding:.78rem 1rem;font-weight:600}
+.cats{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:1.8rem}
+.cat{padding:.55rem 1.15rem;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:650;color:var(--muted);transition:.2s}
+.cat.on{background:var(--green);color:#fff;border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.15rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.card .ph{position:relative;height:168px;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.card:hover .ph img{transform:scale(1.06)}
+.badge{position:absolute;top:.7rem;inset-inline-start:.7rem;background:var(--gold);color:#221A08;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:.3rem .6rem;border-radius:999px}
+.fav{position:absolute;top:.6rem;inset-inline-end:.6rem;width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--muted);box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.fav.on{color:var(--red)}
+.fav svg{width:18px;height:18px}
+.card .body{padding:1rem 1.05rem 1.1rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.card h3{font-size:1.06rem;color:var(--green)}
+.card .desc{color:var(--muted);font-size:.87rem;flex:1}
+.tags{display:flex;gap:.35rem;flex-wrap:wrap}
+.tags span{font-size:.68rem;font-weight:700;background:var(--sand);color:#7A6435;padding:.18rem .55rem;border-radius:999px}
+.card .row{display:flex;align-items:center;justify-content:space-between;margin-top:.55rem}
+.price{font-weight:800;color:var(--green);font-size:1.12rem}
+.price small{color:var(--muted);font-weight:600;font-size:.75rem}
+.add{background:var(--green);color:#fff;border-radius:999px;padding:.55rem 1.05rem;font-weight:700;display:inline-flex;gap:.4rem;align-items:center;transition:.2s}
+.add:hover{background:var(--gold);color:#221A08}
+.add svg{width:16px;height:16px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:3rem}
+.ai-sec{background:var(--green2);color:#fff}
+.ai-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:3rem;align-items:center}
+.ai-grid h2{font-size:clamp(2rem,4vw,2.9rem);margin:.5rem 0 1rem}
+.ai-grid h2 em{color:var(--sage)}
+.ai-grid p{color:#D8E4D2}
+.ai-points{margin-top:1.6rem;display:grid;gap:.9rem}
+.ai-points div{display:flex;gap:.8rem;align-items:flex-start}
+.ai-points .ic{width:38px;height:38px;flex:none;border-radius:11px;background:rgba(207,223,187,.16);color:var(--sage);display:grid;place-items:center}
+.ai-points b{display:block}
+.ai-points span{color:#BFD0B6;font-size:.9rem}
+.chat{background:#fff;color:var(--ink);border-radius:22px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.chat-head{background:var(--green);color:#fff;padding:1rem 1.2rem;display:flex;gap:.8rem;align-items:center}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--gold);color:#221A08;display:grid;place-items:center;font-family:Georgia,serif;font-size:1.25rem}
+.chat-head b{display:block;line-height:1.2}
+.chat-head small{color:var(--sage)}
+.dot{width:8px;height:8px;border-radius:50%;background:#7ED492;display:inline-block;margin-inline-end:.3rem}
+.msgs{height:340px;overflow-y:auto;padding:1.1rem;display:flex;flex-direction:column;gap:.7rem;background:#F6F2E8}
+.msg{max-width:86%;padding:.75rem 1rem;border-radius:16px;font-size:.93rem;white-space:pre-line}
+.msg.bot{background:#fff;border:1px solid var(--line);border-start-start-radius:4px;align-self:flex-start}
+.msg.me{background:var(--green);color:#fff;border-start-end-radius:4px;align-self:flex-end}
+.reco{display:flex;gap:.7rem;background:#fff;border:1px solid var(--line);border-radius:14px;padding:.6rem;align-items:center;max-width:92%}
+.reco img{width:56px;height:56px;border-radius:10px;object-fit:cover}
+.reco b{color:var(--green);font-size:.92rem;display:block}
+.reco small{color:var(--muted)}
+.reco .add{margin-inline-start:auto;padding:.45rem .8rem;font-size:.85rem}
+.quick{display:flex;gap:.45rem;flex-wrap:wrap;padding:.7rem 1rem 0;background:#F6F2E8}
+.quick button{border:1px solid var(--green);color:var(--green);border-radius:999px;padding:.35rem .8rem;font-size:.82rem;font-weight:650;background:#fff}
+.quick button:hover{background:var(--green);color:#fff}
+.chat-in{display:flex;gap:.6rem;padding:.9rem 1rem;background:#fff;border-top:1px solid var(--line)}
+.chat-in input{flex:1;border:1px solid var(--line);border-radius:999px;padding:.75rem 1.1rem;outline:0}
+.chat-in input:focus{border-color:var(--green)}
+.send{width:48px;height:48px;border-radius:50%;background:var(--gold);color:#221A08;display:grid;place-items:center;flex:none}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.split img.big{border-radius:22px;height:460px;width:100%;object-fit:cover;box-shadow:var(--shadow)}
+.split h2{font-size:clamp(1.9rem,4vw,2.6rem);color:var(--green);margin:.4rem 0 1rem}
+.split p{color:var(--muted);margin-bottom:1rem}
+.checks{display:grid;gap:.7rem;margin:1.2rem 0 1.8rem}
+.checks li{list-style:none;display:flex;gap:.7rem;font-weight:600}
+.checks svg{width:20px;height:20px;color:var(--gold);flex:none;margin-top:.15rem}
+.resa{background:#fff;border:1px solid var(--line);border-radius:22px;padding:2rem;box-shadow:var(--shadow)}
+.resa h3{color:var(--green);font-size:1.5rem;margin-bottom:.3rem}
+.resa>p{color:var(--muted);font-size:.92rem;margin-bottom:1.4rem}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.field{display:grid;gap:.35rem}
+.field.full{grid-column:1/-1}
+.field label{font-size:.8rem;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.06em}
+.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:12px;padding:.78rem .95rem;outline:0;background:var(--cream);width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green)}
+.resa .btn{width:100%;justify-content:center;margin-top:1.2rem}
+.success{display:none;background:#EAF3E2;border:1px solid #B9D6A4;color:var(--green2);border-radius:14px;padding:1rem;margin-top:1rem;font-weight:600}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:1.15rem}
+.review{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem}
+.stars{color:var(--gold);display:flex;gap:2px;margin-bottom:.8rem}
+.stars svg{width:17px;height:17px}
+.review p{color:#3E4A44}
+.review footer{margin-top:1rem;display:flex;gap:.7rem;align-items:center}
+.review .avatar{width:40px;height:40px;font-size:1rem;background:var(--sage);color:var(--green)}
+.review small{color:var(--muted);display:block}
+.info-band{background:var(--sand)}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.15rem}
+.info{background:#fff;border-radius:var(--radius);padding:1.6rem;border:1px solid var(--line)}
+.info .ic{width:46px;height:46px;border-radius:13px;background:var(--green);color:var(--sage);display:grid;place-items:center;margin-bottom:1rem}
+.info h3{color:var(--green);margin-bottom:.4rem}
+.info p{color:var(--muted);font-size:.93rem}
+footer.site{background:var(--green2);color:#C9D8C1;padding:3.4rem 0 1.6rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2.4rem}
+.foot h4{color:#fff;margin-bottom:.9rem;font-family:Georgia,serif}
+.foot a{display:block;padding:.25rem 0}
+.foot a:hover{color:var(--sage)}
+.copy{border-top:1px solid rgba(255,255,255,.14);padding-top:1.2rem;font-size:.85rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+.drawer-bg{position:fixed;inset:0;background:rgba(14,53,39,.55);z-index:80;opacity:0;pointer-events:none;transition:.3s}
+.drawer-bg.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;inset-inline-end:0;height:100dvh;width:min(430px,94vw);background:#fff;z-index:90;transform:translateX(105%);transition:.35s;display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.25)}
+[dir=rtl] .drawer{transform:translateX(-105%)}
+.drawer.open{transform:none}
+.drawer-head{padding:1.2rem 1.4rem;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.drawer-head h3{color:var(--green);font-size:1.35rem}
+.x{width:38px;height:38px;border-radius:50%;background:var(--sand);display:grid;place-items:center}
+.cart-items{flex:1;overflow-y:auto;padding:1.1rem 1.4rem;display:flex;flex-direction:column;gap:1rem}
+.ci{display:flex;gap:.85rem;align-items:center}
+.ci img{width:62px;height:62px;border-radius:12px;object-fit:cover}
+.ci b{color:var(--green);font-size:.95rem;display:block}
+.ci small{color:var(--muted)}
+.qty{margin-inline-start:auto;display:flex;align-items:center;gap:.5rem}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);font-weight:800;display:grid;place-items:center}
+.cart-foot{border-top:1px solid var(--line);padding:1.2rem 1.4rem;background:var(--cream)}
+.line-row{display:flex;justify-content:space-between;padding:.25rem 0;color:var(--muted)}
+.line-row.total{color:var(--green);font-weight:800;font-size:1.12rem;border-top:1px dashed var(--line);margin-top:.5rem;padding-top:.7rem}
+.promo{display:flex;gap:.5rem;margin-bottom:.8rem}
+.promo input{flex:1;border:1px solid var(--line);border-radius:999px;padding:.6rem 1rem;outline:0;text-transform:uppercase}
+.promo button{background:var(--sand);border-radius:999px;padding:0 1.1rem;font-weight:700;color:var(--green)}
+.checkout-form{display:grid;gap:.6rem;margin-top:.9rem}
+.checkout-form input,.checkout-form select{border:1px solid var(--line);border-radius:12px;padding:.75rem .95rem;outline:0;width:100%;background:#fff}
+.cart-foot .btn{width:100%;justify-content:center;margin-top:.8rem}
+.cod-note{font-size:.8rem;color:var(--muted);text-align:center;margin-top:.6rem}
+.wa-float{position:fixed;bottom:1.3rem;inset-inline-start:1.3rem;z-index:70;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 14px 34px rgba(37,211,102,.45);transition:.25s}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float svg{width:30px;height:30px}
+.toast{position:fixed;bottom:1.4rem;left:50%;transform:translate(-50%,140%);background:var(--green2);color:#fff;padding:.9rem 1.5rem;border-radius:999px;z-index:120;font-weight:650;transition:.35s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}.values{grid-template-columns:repeat(2,1fr)}.foot{grid-template-columns:1fr 1fr}}
+@media(max-width:820px){.nav nav{display:none}.ai-grid,.split{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.reviews,.info-grid{grid-template-columns:1fr}.hero-in{padding:4.2rem 0 3.8rem}.split img.big{height:320px}}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:.7rem}.card .ph{height:118px}.card .body{padding:.75rem}.card h3{font-size:.95rem}.card .desc{display:none}.values{grid-template-columns:1fr 1fr}.fgrid{grid-template-columns:1fr}.logo small{display:none}.btn{padding:.8rem 1.15rem}.msgs{height:300px}section{padding:3.2rem 0}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M1 8h13v9H1zM14 11h4l3 3v3h-7z"/><circle cx="6" cy="19" r="1.8"/><circle cx="17" cy="19" r="1.8"/></symbol>
+<symbol id="i-cash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></symbol>
+<symbol id="i-bed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8M2 17h20M6 10V6h12v4"/></symbol>
+<symbol id="i-utensils" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 2v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V2M6 2v20M20 15V2a5 5 0 0 0-4 5v6a2 2 0 0 0 2 2h2Zm0 0v7"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.64-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.21 5.1 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.89 9.88m8.42-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><span class="logo-mark">M</span><span><b>Minassa</b><small data-i="tagline">Café · Restaurant · Hôtel</small></span></a>
+    <nav>
+      <a href="#menu" data-i="navMenu">Menu</a>
+      <a href="#assistant" data-i="navAI">Assistant IA</a>
+      <a href="#hotel" data-i="navHotel">Hôtel</a>
+      <a href="#resa" data-i="navResa">Réservation</a>
+      <a href="#contact" data-i="navContact">Contact</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="langFr" class="on" onclick="setLang('fr')">FR</button>
+      <button id="langAr" onclick="setLang('ar')">عربي</button>
+    </div>
+    <button class="cart-btn" onclick="openCart()" aria-label="Panier">
+      <svg class="icon"><use href="#i-cart"/></svg><span id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<div class="hero">
+  <img class="bg" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1800&q=80&auto=format&fit=crop" alt="Minassa restaurant">
+  <div class="shade"></div>
+  <div class="wrap hero-in">
+    <div class="eyebrow" data-i="heroEyebrow">Fquih Ben Salah · En face de Marjane</div>
+    <h1 data-i-html="heroTitle">Chaque statut a sa <em>tribune</em>.</h1>
+    <p data-i="heroText">Café, restaurant et hôtel au cœur de Fquih Ben Salah. Commandez en ligne, payez à la livraison, ou réservez votre table — notre assistant IA vous aide à choisir.</p>
+    <div class="hero-cta">
+      <a class="btn gold" href="#menu"><svg><use href="#i-utensils"/></svg><span data-i="heroMenu">Voir le menu</span></a>
+      <a class="btn ghost" href="#resa"><svg><use href="#i-clock"/></svg><span data-i="heroResa">Réserver une table</span></a>
+    </div>
+    <div class="hero-meta">
+      <div><b>131</b><span data-i="metaDishes">plats au menu</span></div>
+      <div><b>08h – 23h</b><span data-i="metaHours">tous les jours</span></div>
+      <div><b>COD</b><span data-i="metaCod">paiement à la livraison</span></div>
+      <div><b>4.8/5</b><span data-i="metaRating">avis clients</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true"><div id="marquee"></div></div>
+
+<div class="wrap">
+  <div class="values">
+    <div class="value reveal"><div class="ic"><svg class="icon"><use href="#i-truck"/></svg></div><h3 data-i="v1t">Livraison rapide</h3><p data-i="v1p">À Fquih Ben Salah, chaude et à l'heure.</p></div>
+    <div class="value reveal"><div class="ic"><svg class="icon"><use href="#i-cash"/></svg></div><h3 data-i="v2t">Paiement COD</h3><p data-i="v2p">Payez en espèces à la réception.</p></div>
+    <div class="value reveal"><div class="ic"><svg class="icon"><use href="#i-spark"/></svg></div><h3 data-i="v3t">Assistant IA</h3><p data-i="v3p">Des recommandations selon votre envie et budget.</p></div>
+    <div class="value reveal"><div class="ic"><svg class="icon"><use href="#i-bed"/></svg></div><h3 data-i="v4t">Hôtel confortable</h3><p data-i="v4p">Chambres calmes, petit déjeuner inclus.</p></div>
+  </div>
+</div>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="eyebrow" data-i="menuEyebrow">Notre carte</div><h2 data-i="menuTitle">Le menu Minassa</h2></div>
+      <p data-i="menuText">Plats marocains, grillades, pizzas et douceurs — prix en dirhams, commande en quelques clics.</p>
+    </div>
+    <div class="tools">
+      <label class="search"><svg><use href="#i-search"/></svg><input id="search" type="search" oninput="renderMenu()"></label>
+      <select class="sort" id="sort" onchange="renderMenu()">
+        <option value="pop" data-i="sortPop">Populaire</option>
+        <option value="asc" data-i="sortAsc">Prix croissant</option>
+        <option value="desc" data-i="sortDesc">Prix décroissant</option>
+      </select>
+    </div>
+    <div class="cats" id="cats"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="ai-sec" id="assistant">
+  <div class="wrap ai-grid">
+    <div class="reveal">
+      <div class="eyebrow" data-i="aiEyebrow">Assistant intelligent</div>
+      <h2 data-i-html="aiTitle">Vous ne savez pas quoi choisir ? <em>Demandez à Minassa IA.</em></h2>
+      <p data-i="aiText">Dites-lui votre envie, votre budget ou le nombre de personnes. Il analyse la carte et vous propose les plats parfaits, prêts à ajouter au panier.</p>
+      <div class="ai-points">
+        <div><div class="ic"><svg class="icon"><use href="#i-spark"/></svg></div><div><b data-i="aiP1t">Selon votre budget</b><span data-i="aiP1p">« Un plat à moins de 60 DH » — il trouve.</span></div></div>
+        <div><div class="ic"><svg class="icon"><use href="#i-heart"/></svg></div><div><b data-i="aiP2t">Selon vos goûts</b><span data-i="aiP2p">Végétarien, épicé, léger, familial…</span></div></div>
+        <div><div class="ic"><svg class="icon"><use href="#i-cart"/></svg></div><div><b data-i="aiP3t">Commande directe</b><span data-i="aiP3p">Ajoutez ses suggestions au panier en un clic.</span></div></div>
+      </div>
+    </div>
+    <div class="chat reveal">
+      <div class="chat-head">
+        <div class="avatar">M</div>
+        <div><b>Minassa IA</b><small><span class="dot"></span><span data-i="aiOnline">En ligne — répond tout de suite</span></small></div>
+      </div>
+      <div class="msgs" id="msgs"></div>
+      <div class="quick" id="quick"></div>
+      <form class="chat-in" onsubmit="return sendChat(event)">
+        <input id="chatInput" autocomplete="off">
+        <button class="send" type="submit" aria-label="Envoyer"><svg class="icon"><use href="#i-send"/></svg></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="hotel">
+  <div class="wrap split">
+    <img class="big reveal" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1400&q=80&auto=format&fit=crop" alt="Hôtel Minassa">
+    <div class="reveal">
+      <div class="eyebrow" data-i="hotelEyebrow">Hôtel Minassa</div>
+      <h2 data-i="hotelTitle">Dormez bien, mangez mieux.</h2>
+      <p data-i="hotelText">En face de Marjane, à l'entrée de Fquih Ben Salah, notre hôtel accueille voyageurs et familles avec des chambres confortables et un restaurant ouvert de 08h à 23h.</p>
+      <ul class="checks">
+        <li><svg><use href="#i-check"/></svg><span data-i="hotelC1">Petit déjeuner marocain inclus</span></li>
+        <li><svg><use href="#i-check"/></svg><span data-i="hotelC2">Wi-Fi gratuit et parking privé</span></li>
+        <li><svg><use href="#i-check"/></svg><span data-i="hotelC3">Restaurant et café sur place</span></li>
+        <li><svg><use href="#i-check"/></svg><span data-i="hotelC4">Réception 24h/24</span></li>
+      </ul>
+      <a class="btn" href="#resa"><span data-i="hotelBtn">Réserver un séjour</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="resa" style="background:var(--sand)">
+  <div class="wrap split">
+    <div class="reveal">
+      <div class="eyebrow" data-i="resaEyebrow">Réservation</div>
+      <h2 data-i="resaTitle">Votre table vous attend.</h2>
+      <p data-i="resaText">Choisissez le jour, l'heure et le nombre de convives. Nous confirmons immédiatement sur WhatsApp.</p>
+      <ul class="checks">
+        <li><svg><use href="#i-check"/></svg><span data-i="resaC1">Confirmation WhatsApp immédiate</span></li>
+        <li><svg><use href="#i-check"/></svg><span data-i="resaC2">Groupes et événements bienvenus</span></li>
+        <li><svg><use href="#i-check"/></svg><span data-i="resaC3">Annulation gratuite jusqu'à 2h avant</span></li>
+      </ul>
+    </div>
+    <form class="resa reveal" onsubmit="return submitResa(event)">
+      <h3 data-i="resaFormTitle">Réserver</h3>
+      <p data-i="resaFormText">Table, chambre ou événement — un seul formulaire.</p>
+      <div class="fgrid">
+        <div class="field"><label data-i="fType">Type</label>
+          <select id="rType"><option value="Table" data-i="fTable">Table restaurant</option><option value="Chambre" data-i="fRoom">Chambre d'hôtel</option><option value="Événement" data-i="fEvent">Événement</option></select></div>
+        <div class="field"><label data-i="fGuests">Personnes</label>
+          <select id="rGuests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8+</option></select></div>
+        <div class="field"><label data-i="fDate">Date</label><input id="rDate" type="date" required></div>
+        <div class="field"><label data-i="fTime">Heure</label>
+          <select id="rTime"></select></div>
+        <div class="field"><label data-i="fName">Nom</label><input id="rName" required></div>
+        <div class="field"><label data-i="fPhone">Téléphone</label><input id="rPhone" type="tel" required placeholder="06 XX XX XX XX"></div>
+        <div class="field full"><label data-i="fNote">Note (optionnel)</label><textarea id="rNote" rows="2"></textarea></div>
+      </div>
+      <button class="btn gold" type="submit"><svg><use href="#i-check"/></svg><span data-i="resaBtn">Confirmer la réservation</span></button>
+      <div class="success" id="resaSuccess"></div>
+    </form>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="eyebrow" data-i="revEyebrow">Avis clients</div><h2 data-i="revTitle">Ils ont goûté Minassa</h2></div>
+    </div>
+    <div class="reviews" id="reviews"></div>
+  </div>
+</section>
+
+<section class="info-band" id="contact">
+  <div class="wrap">
+    <div class="info-grid">
+      <div class="info reveal"><div class="ic"><svg class="icon"><use href="#i-pin"/></svg></div><h3 data-i="infoAddrT">Adresse</h3><p data-i="infoAddr">En face de Marjane, Fquih Ben Salah, Maroc</p></div>
+      <div class="info reveal"><div class="ic"><svg class="icon"><use href="#i-clock"/></svg></div><h3 data-i="infoHoursT">Horaires</h3><p data-i="infoHours">Café & restaurant : 08h00 – 23h00, tous les jours. Hôtel : réception 24h/24.</p></div>
+      <div class="info reveal"><div class="ic"><svg class="icon"><use href="#i-phone"/></svg></div><h3 data-i="infoContactT">Contact</h3><p><a href="tel:+212684338949"><b>0684 338 949</b></a><br><a href="https://wa.me/212684338949" target="_blank" rel="noopener">WhatsApp</a> · @minassa.fbs</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#"><span class="logo-mark">M</span><span><b style="color:#fff">Minassa</b><small style="color:#9DB69A" data-i="tagline2">Café · Restaurant · Hôtel</small></span></a>
+        <p style="margin-top:1rem;max-width:300px" data-i="footText">Chaque statut a sa tribune. لكل مكانة منصتها — à Fquih Ben Salah, en face de Marjane.</p>
+      </div>
+      <div><h4 data-i="footExplore">Explorer</h4><a href="#menu" data-i="navMenu2">Menu</a><a href="#assistant" data-i="navAI2">Assistant IA</a><a href="#hotel" data-i="navHotel2">Hôtel</a><a href="#resa" data-i="navResa2">Réservation</a></div>
+      <div><h4 data-i="footOrder">Commander</h4><a href="#menu" data-i="footDelivery">Livraison COD</a><a href="#" onclick="openCart();return false" data-i="footCart">Mon panier</a><a href="https://wa.me/212684338949" target="_blank" rel="noopener">WhatsApp</a></div>
+      <div><h4>Contact</h4><a href="tel:+212684338949">0684 338 949</a><a href="mailto:minassa.fbs@gmail.com">minassa.fbs@gmail.com</a><a href="#contact" data-i="footAddr">Fquih Ben Salah, Maroc</a></div>
+    </div>
+    <div class="copy"><span>© 2026 Minassa — Fquih Ben Salah</span><span data-i="footPromo">Code MINASSA10 : −10% sur votre commande</span></div>
+  </div>
+</footer>
+
+<div class="drawer-bg" id="drawerBg" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer" aria-label="Panier">
+  <div class="drawer-head"><h3 data-i="cartTitle">Votre panier</h3><button class="x" onclick="closeCart()" aria-label="Fermer"><svg class="icon"><use href="#i-x"/></svg></button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="promo"><input id="promo" placeholder="MINASSA10"><button onclick="applyPromo()" data-i="promoBtn">Appliquer</button></div>
+    <div class="line-row"><span data-i="subtotal">Sous-total</span><span id="subTotal">0 DH</span></div>
+    <div class="line-row" id="discRow" style="display:none"><span data-i="discount">Remise −10%</span><span id="discVal">0 DH</span></div>
+    <div class="line-row"><span data-i="delivery">Livraison</span><span id="delVal">15 DH</span></div>
+    <div class="line-row total"><span>Total</span><span id="grandTotal">0 DH</span></div>
+    <form class="checkout-form" onsubmit="return checkout(event)">
+      <input id="cName" required>
+      <input id="cPhone" type="tel" required placeholder="06 XX XX XX XX">
+      <input id="cAddr">
+      <select id="cPay"><option value="COD" data-i="payCod">Espèces à la livraison (COD)</option><option value="Sur place" data-i="payPlace">Payer sur place</option></select>
+      <button class="btn gold" type="submit"><svg><use href="#i-wa"/></svg><span data-i="orderBtn">Commander via WhatsApp</span></button>
+    </form>
+    <p class="cod-note" data-i="codNote">Paiement à la livraison — aucun prépaiement requis.</p>
+  </div>
+</aside>
+
+<a class="wa-float" href="https://wa.me/212684338949" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+<div class="toast" id="toast"></div>
+
+<script>
+const WA = "212684338949";
+const IMG = id => "https://images.unsplash.com/photo-" + id + "?w=800&q=80&auto=format&fit=crop";
+const CATS = [
+  {id:"all",fr:"Tout",ar:"الكل"},
+  {id:"marocain",fr:"Plats marocains",ar:"أطباق مغربية"},
+  {id:"grill",fr:"Grillades",ar:"مشويات"},
+  {id:"pizza",fr:"Pizzas & Burgers",ar:"بيتزا وبرغر"},
+  {id:"petitdej",fr:"Petit déjeuner",ar:"فطور"},
+  {id:"dessert",fr:"Desserts",ar:"حلويات"},
+  {id:"boisson",fr:"Boissons",ar:"مشروبات"}
+];
+const MENU = [
+ {id:1,cat:"marocain",fr:"Tajine de poulet au citron confit",ar:"طاجين الدجاج بالليمون",dfr:"Poulet fermier, olives, citron confit, frites maison.",dar:"دجاج بلدي، زيتون، ليمون مخلل وبطاطس مقلية.",price:65,img:"1541518763669-27fef04b14ea",tags:["populaire","famille"],pop:98,badge:"Signature"},
+ {id:2,cat:"marocain",fr:"Couscous royal du vendredi",ar:"كسكس ملكي",dfr:"Semoule fine, légumes de saison, viande et poulet.",dar:"سميد رقيق، خضار الموسم، لحم ودجاج.",price:75,img:"1585937421612-70a008356fbe",tags:["famille","populaire"],pop:95},
+ {id:3,cat:"marocain",fr:"Tanjia marrakchia",ar:"طنجية مراكشية",dfr:"Bœuf confit lentement, ail, citron confit, cumin.",dar:"لحم مطهو ببطء مع الثوم والليمون والكمون.",price:85,img:"1544025162-d76694265947",tags:["viande","epice"],pop:88},
+ {id:4,cat:"marocain",fr:"Pastilla poulet",ar:"بسطيلة الدجاج",dfr:"Feuilles croustillantes, poulet, amandes, cannelle.",dar:"ورقة مقرمشة، دجاج، لوز وقرفة.",price:55,img:"1601050690597-df0568f70950",tags:["populaire"],pop:90},
+ {id:5,cat:"marocain",fr:"Harira traditionnelle",ar:"حريرة تقليدية",dfr:"Soupe tomate, lentilles, pois chiches, coriandre.",dar:"شوربة الطماطم والعدس والحمص والكزبرة.",price:25,img:"1547592166-23ac45744acd",tags:["leger","vegetarien","petit-prix"],pop:82},
+ {id:6,cat:"marocain",fr:"Zaalouk & taktouka",ar:"زعلوك وتكتوكة",dfr:"Aubergines et poivrons grillés, pain maison.",dar:"باذنجان وفلفل مشوي مع خبز الدار.",price:30,img:"1540189549336-e6e99c629fe0",tags:["vegetarien","leger"],pop:76},
+ {id:7,cat:"grill",fr:"Brochettes mixtes grillées",ar:"مشكل مشويات",dfr:"Bœuf, poulet et kefta, riz ou frites, sauce maison.",dar:"لحم ودجاج وكفتة مع أرز أو بطاطس.",price:90,img:"1555939594-58d7cb561ad1",tags:["viande","populaire","famille"],pop:96,badge:"Top vente"},
+ {id:8,cat:"grill",fr:"Kefta grillée aux épices",ar:"كفتة مشوية",dfr:"Kefta de bœuf, oignons grillés, pain maison.",dar:"كفتة لحم مع بصل مشوي وخبز الدار.",price:60,img:"1529193591184-b1d58069ecdd",tags:["viande","epice"],pop:87},
+ {id:9,cat:"grill",fr:"Poulet grillé entier",ar:"دجاج مشوي كامل",dfr:"Mariné aux herbes, servi avec frites et salade.",dar:"متبل بالأعشاب مع بطاطس وسلطة.",price:110,img:"1594221708779-94832f4320d1",tags:["famille","populaire"],pop:91},
+ {id:10,cat:"grill",fr:"Poisson du jour grillé",ar:"سمك اليوم المشوي",dfr:"Selon arrivage, chermoula, légumes grillés.",dar:"حسب السوق، شرمولة وخضار مشوية.",price:95,img:"1580476262798-bddd9f4b7369",tags:["poisson","leger"],pop:84},
+ {id:11,cat:"pizza",fr:"Pizza Minassa spéciale",ar:"بيتزا منصة الخاصة",dfr:"Sauce tomate, mozzarella, kefta, poivrons, olives.",dar:"صلصة طماطم، موزاريلا، كفتة وفلفل.",price:58,img:"1513104890138-7c749659a591",tags:["populaire","famille"],pop:93},
+ {id:12,cat:"pizza",fr:"Pizza 4 fromages",ar:"بيتزا أربعة أجبان",dfr:"Mozzarella, edam, chèvre, parmesan.",dar:"موزاريلا وإيدام وجبن الماعز وبارميزان.",price:62,img:"1574071318508-1cdbab80d002",tags:["vegetarien"],pop:85},
+ {id:13,cat:"pizza",fr:"Burger Minassa double",ar:"برغر منصة دوبل",dfr:"Double steak, cheddar, sauce secrète, frites.",dar:"لحم مزدوج، شيدر، صلصة خاصة وبطاطس.",price:52,img:"1568901346375-23c9450c58cd",tags:["viande","populaire"],pop:94},
+ {id:14,cat:"pizza",fr:"Tacos poulet fromager",ar:"طاكوس دجاج بالجبن",dfr:"Poulet mariné, sauce fromagère, frites.",dar:"دجاج متبل وصلصة الجبن وبطاطس.",price:45,img:"1626700051175-6818013e1d4f",tags:["petit-prix"],pop:89},
+ {id:15,cat:"petitdej",fr:"Petit déjeuner marocain complet",ar:"فطور مغربي كامل",dfr:"Msemen, baghrir, amlou, miel, œufs, thé ou café.",dar:"مسمن وبغرير وأملو وعسل وبيض وشاي.",price:45,img:"1533089860892-a7c6f0a88666",tags:["populaire","famille"],pop:92,badge:"Matin"},
+ {id:16,cat:"petitdej",fr:"Omelette berbère",ar:"أومليت بربرية",dfr:"Œufs, tomate, oignon, cumin, pain maison.",dar:"بيض وطماطم وبصل وكمون وخبز الدار.",price:28,img:"1510693206972-df098062cb71",tags:["vegetarien","petit-prix","leger"],pop:78},
+ {id:17,cat:"petitdej",fr:"Msemen farci kefta",ar:"مسمن معمر بالكفتة",dfr:"Msemen feuilleté garni de kefta épicée.",dar:"مسمن محشو بكفتة متبلة.",price:32,img:"1565557623262-b51c2513a641",tags:["epice","petit-prix"],pop:80},
+ {id:18,cat:"dessert",fr:"Cheesecake fruits rouges",ar:"تشيز كيك الفواكه الحمراء",dfr:"Crémeux, coulis de fruits rouges frais.",dar:"كريمي مع صلصة الفواكه الحمراء.",price:35,img:"1533134242443-d4fd215305ad",tags:["dessert","populaire"],pop:88},
+ {id:19,cat:"dessert",fr:"Tiramisu café",ar:"تيراميسو القهوة",dfr:"Mascarpone, café, cacao amer.",dar:"ماسكاربوني وقهوة وكاكاو.",price:38,img:"1571877227200-a0d98ea607e9",tags:["dessert"],pop:86},
+ {id:20,cat:"dessert",fr:"Salade de fruits frais",ar:"سلطة فواكه طازجة",dfr:"Fruits de saison, menthe, jus d'orange.",dar:"فواكه الموسم مع النعناع وعصير البرتقال.",price:30,img:"1490474418585-ba9bad8fd0ea",tags:["dessert","leger","vegetarien"],pop:74},
+ {id:21,cat:"boisson",fr:"Thé à la menthe",ar:"أتاي بالنعناع",dfr:"Thé vert, menthe fraîche, servi en théière.",dar:"شاي أخضر بالنعناع الطازج.",price:15,img:"1576092768241-dec231879fc3",tags:["petit-prix","populaire"],pop:97},
+ {id:22,cat:"boisson",fr:"Jus d'orange pressé",ar:"عصير برتقال طازج",dfr:"Oranges fraîches pressées minute.",dar:"برتقال طازج يعصر عند الطلب.",price:22,img:"1600271886742-f049cd451bba",tags:["leger","vegetarien"],pop:90},
+ {id:23,cat:"boisson",fr:"Panaché Minassa",ar:"باناشي منصة",dfr:"Avocat, mangue, banane, lait d'amande.",dar:"أفوكادو ومانجو وموز وحليب اللوز.",price:35,img:"1505252585461-04db1eb84625",tags:["populaire","dessert"],pop:91},
+ {id:24,cat:"boisson",fr:"Café crème",ar:"قهوة بالحليب",dfr:"Espresso onctueux, lait vaporeux.",dar:"إسبريسو مع حليب مبخر.",price:18,img:"1541167760496-1628856ab772",tags:["petit-prix"],pop:83}
+];
+const T = {
+fr:{tagline:"Café · Restaurant · Hôtel",tagline2:"Café · Restaurant · Hôtel",navMenu:"Menu",navAI:"Assistant IA",navHotel:"Hôtel",navResa:"Réservation",navContact:"Contact",navMenu2:"Menu",navAI2:"Assistant IA",navHotel2:"Hôtel",navResa2:"Réservation",
+heroEyebrow:"Fquih Ben Salah · En face de Marjane",heroTitle:"Chaque statut a sa <em>tribune</em>.",heroText:"Café, restaurant et hôtel au cœur de Fquih Ben Salah. Commandez en ligne, payez à la livraison, ou réservez votre table — notre assistant IA vous aide à choisir.",heroMenu:"Voir le menu",heroResa:"Réserver une table",metaDishes:"plats au menu",metaHours:"tous les jours",metaCod:"paiement à la livraison",metaRating:"avis clients",
+v1t:"Livraison rapide",v1p:"À Fquih Ben Salah, chaude et à l'heure.",v2t:"Paiement COD",v2p:"Payez en espèces à la réception.",v3t:"Assistant IA",v3p:"Des recommandations selon votre envie et budget.",v4t:"Hôtel confortable",v4p:"Chambres calmes, petit déjeuner inclus.",
+menuEyebrow:"Notre carte",menuTitle:"Le menu Minassa",menuText:"Plats marocains, grillades, pizzas et douceurs — prix en dirhams, commande en quelques clics.",sortPop:"Populaire",sortAsc:"Prix croissant",sortDesc:"Prix décroissant",searchPh:"Rechercher un plat…",add:"Ajouter",added:"ajouté au panier",empty:"Aucun plat trouvé. Essayez un autre mot.",
+aiEyebrow:"Assistant intelligent",aiTitle:"Vous ne savez pas quoi choisir ? <em>Demandez à Minassa IA.</em>",aiText:"Dites-lui votre envie, votre budget ou le nombre de personnes. Il analyse la carte et vous propose les plats parfaits, prêts à ajouter au panier.",aiP1t:"Selon votre budget",aiP1p:"« Un plat à moins de 60 DH » — il trouve.",aiP2t:"Selon vos goûts",aiP2p:"Végétarien, épicé, léger, familial…",aiP3t:"Commande directe",aiP3p:"Ajoutez ses suggestions au panier en un clic.",aiOnline:"En ligne — répond tout de suite",chatPh:"Écrivez votre envie… ex : plat épicé à moins de 70 DH",
+hotelEyebrow:"Hôtel Minassa",hotelTitle:"Dormez bien, mangez mieux.",hotelText:"En face de Marjane, à l'entrée de Fquih Ben Salah, notre hôtel accueille voyageurs et familles avec des chambres confortables et un restaurant ouvert de 08h à 23h.",hotelC1:"Petit déjeuner marocain inclus",hotelC2:"Wi-Fi gratuit et parking privé",hotelC3:"Restaurant et café sur place",hotelC4:"Réception 24h/24",hotelBtn:"Réserver un séjour",
+resaEyebrow:"Réservation",resaTitle:"Votre table vous attend.",resaText:"Choisissez le jour, l'heure et le nombre de convives. Nous confirmons immédiatement sur WhatsApp.",resaC1:"Confirmation WhatsApp immédiate",resaC2:"Groupes et événements bienvenus",resaC3:"Annulation gratuite jusqu'à 2h avant",resaFormTitle:"Réserver",resaFormText:"Table, chambre ou événement — un seul formulaire.",fType:"Type",fTable:"Table restaurant",fRoom:"Chambre d'hôtel",fEvent:"Événement",fGuests:"Personnes",fDate:"Date",fTime:"Heure",fName:"Nom",fPhone:"Téléphone",fNote:"Note (optionnel)",resaBtn:"Confirmer la réservation",
+revEyebrow:"Avis clients",revTitle:"Ils ont goûté Minassa",infoAddrT:"Adresse",infoAddr:"En face de Marjane, Fquih Ben Salah, Maroc",infoHoursT:"Horaires",infoHours:"Café & restaurant : 08h00 – 23h00, tous les jours. Hôtel : réception 24h/24.",infoContactT:"Contact",
+footText:"Chaque statut a sa tribune. لكل مكانة منصتها — à Fquih Ben Salah, en face de Marjane.",footExplore:"Explorer",footOrder:"Commander",footDelivery:"Livraison COD",footCart:"Mon panier",footAddr:"Fquih Ben Salah, Maroc",footPromo:"Code MINASSA10 : −10% sur votre commande",
+cartTitle:"Votre panier",promoBtn:"Appliquer",subtotal:"Sous-total",discount:"Remise −10%",delivery:"Livraison",payCod:"Espèces à la livraison (COD)",payPlace:"Payer sur place",orderBtn:"Commander via WhatsApp",codNote:"Paiement à la livraison — aucun prépaiement requis.",cartEmpty:"Votre panier est vide. Parcourez le menu et ajoutez vos plats préférés.",freeDel:"Offerte",promoOk:"Code MINASSA10 appliqué : −10%",promoBad:"Code invalide. Essayez MINASSA10",namePh:"Votre nom",addrPh:"Adresse de livraison",orderEmpty:"Ajoutez d'abord un plat au panier."},
+ar:{tagline:"مقهى · مطعم · فندق",tagline2:"مقهى · مطعم · فندق",navMenu:"القائمة",navAI:"المساعد الذكي",navHotel:"الفندق",navResa:"الحجز",navContact:"اتصل بنا",navMenu2:"القائمة",navAI2:"المساعد الذكي",navHotel2:"الفندق",navResa2:"الحجز",
+heroEyebrow:"الفقيه بن صالح · أمام مرجان",heroTitle:"لكل مكانة <em>منصتها</em>.",heroText:"مقهى ومطعم وفندق في قلب الفقيه بن صالح. اطلب عبر الإنترنت وادفع عند الاستلام، أو احجز طاولتك — مساعدنا الذكي يساعدك على الاختيار.",heroMenu:"شاهد القائمة",heroResa:"احجز طاولة",metaDishes:"طبق في القائمة",metaHours:"كل أيام الأسبوع",metaCod:"الدفع عند الاستلام",metaRating:"تقييم الزبناء",
+v1t:"توصيل سريع",v1p:"في الفقيه بن صالح، ساخن وفي الوقت.",v2t:"الدفع عند الاستلام",v2p:"ادفع نقدا عند التوصل بطلبك.",v3t:"مساعد ذكي",v3p:"اقتراحات حسب رغبتك وميزانيتك.",v4t:"فندق مريح",v4p:"غرف هادئة وفطور مشمول.",
+menuEyebrow:"قائمتنا",menuTitle:"قائمة منصة",menuText:"أطباق مغربية ومشويات وبيتزا وحلويات — الأسعار بالدرهم والطلب في نقرات.",sortPop:"الأكثر طلبا",sortAsc:"السعر تصاعديا",sortDesc:"السعر تنازليا",searchPh:"ابحث عن طبق…",add:"أضف",added:"أضيف إلى السلة",empty:"لا يوجد طبق. جرّب كلمة أخرى.",
+aiEyebrow:"مساعد ذكي",aiTitle:"لا تعرف ماذا تختار؟ <em>اسأل منصة الذكي.</em>",aiText:"قل له رغبتك أو ميزانيتك أو عدد الأشخاص. يحلل القائمة ويقترح الأطباق المناسبة، جاهزة للإضافة إلى السلة.",aiP1t:"حسب ميزانيتك",aiP1p:"«طبق بأقل من 60 درهم» — سيجده.",aiP2t:"حسب ذوقك",aiP2p:"نباتي، حار، خفيف، عائلي…",aiP3t:"طلب مباشر",aiP3p:"أضف اقتراحاته إلى السلة بنقرة واحدة.",aiOnline:"متصل — يرد فورا",chatPh:"اكتب رغبتك… مثال: طبق حار بأقل من 70 درهم",
+hotelEyebrow:"فندق منصة",hotelTitle:"نم جيدا، وكُل أفضل.",hotelText:"أمام مرجان، عند مدخل الفقيه بن صالح، يستقبل فندقنا المسافرين والعائلات بغرف مريحة ومطعم مفتوح من 8 صباحا إلى 11 ليلا.",hotelC1:"فطور مغربي مشمول",hotelC2:"واي فاي مجاني وموقف خاص",hotelC3:"مطعم ومقهى في عين المكان",hotelC4:"استقبال 24/24",hotelBtn:"احجز إقامتك",
+resaEyebrow:"الحجز",resaTitle:"طاولتك في انتظارك.",resaText:"اختر اليوم والساعة وعدد الأشخاص. نؤكد فورا عبر واتساب.",resaC1:"تأكيد فوري عبر واتساب",resaC2:"المجموعات والمناسبات مرحب بها",resaC3:"إلغاء مجاني قبل ساعتين",resaFormTitle:"احجز",resaFormText:"طاولة أو غرفة أو مناسبة — استمارة واحدة.",fType:"النوع",fTable:"طاولة مطعم",fRoom:"غرفة فندق",fEvent:"مناسبة",fGuests:"الأشخاص",fDate:"التاريخ",fTime:"الساعة",fName:"الاسم",fPhone:"الهاتف",fNote:"ملاحظة (اختياري)",resaBtn:"تأكيد الحجز",
+revEyebrow:"آراء الزبناء",revTitle:"ذاقوا منصة",infoAddrT:"العنوان",infoAddr:"أمام مرجان، الفقيه بن صالح، المغرب",infoHoursT:"أوقات العمل",infoHours:"المقهى والمطعم: 08:00 – 23:00 كل يوم. الفندق: استقبال 24/24.",infoContactT:"اتصل بنا",
+footText:"لكل مكانة منصتها — في الفقيه بن صالح، أمام مرجان.",footExplore:"اكتشف",footOrder:"اطلب",footDelivery:"توصيل COD",footCart:"سلتي",footAddr:"الفقيه بن صالح، المغرب",footPromo:"رمز MINASSA10 : خصم 10% على طلبك",
+cartTitle:"سلتك",promoBtn:"طبّق",subtotal:"المجموع الفرعي",discount:"خصم −10%",delivery:"التوصيل",payCod:"نقدا عند الاستلام (COD)",payPlace:"الدفع في عين المكان",orderBtn:"اطلب عبر واتساب",codNote:"الدفع عند الاستلام — بدون دفع مسبق.",cartEmpty:"سلتك فارغة. تصفح القائمة وأضف أطباقك المفضلة.",freeDel:"مجاني",promoOk:"تم تطبيق MINASSA10 : خصم 10%",promoBad:"رمز غير صحيح. جرّب MINASSA10",namePh:"اسمك",addrPh:"عنوان التوصيل",orderEmpty:"أضف طبقا إلى السلة أولا."}
+};
+const REVIEWS = [
+ {n:"Yasmine B.",c:{fr:"Fquih Ben Salah",ar:"الفقيه بن صالح"},t:{fr:"Le tajine au citron confit est excellent, service rapide et accueil chaleureux. Notre adresse préférée en famille.",ar:"طاجين الليمون رائع، خدمة سريعة واستقبال حار. عنواننا المفضل كعائلة."}},
+ {n:"Omar E.",c:{fr:"Voyageur — Hôtel",ar:"مسافر — الفندق"},t:{fr:"Chambre propre et calme, petit déjeuner marocain généreux. Parfait pour une nuit sur la route.",ar:"غرفة نظيفة وهادئة وفطور مغربي سخي. مثالي لليلة على الطريق."}},
+ {n:"Salma R.",c:{fr:"Cliente fidèle",ar:"زبونة وفية"},t:{fr:"Je commande souvent en livraison, paiement à la réception, toujours chaud et à l'heure. La pizza spéciale est top.",ar:"أطلب غالبا بالتوصيل والدفع عند الاستلام، دائما ساخن وفي الوقت. البيتزا الخاصة رائعة."}}
+];
+let lang = localStorage.getItem("minassa-lang") || "fr";
+let cat = "all";
+let cart = JSON.parse(localStorage.getItem("minassa-cart") || "{}");
+let favs = JSON.parse(localStorage.getItem("minassa-favs") || "[]");
+let promoOn = false;
+const $ = id => document.getElementById(id);
+const t = k => (T[lang][k] || T.fr[k] || k);
+const dish = id => MENU.find(m => m.id === id);
+const money = n => n + " DH";
+
+function setLang(l){
+  lang = l; localStorage.setItem("minassa-lang", l);
+  document.documentElement.lang = l === "ar" ? "ar" : "fr";
+  document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+  $("langFr").classList.toggle("on", l === "fr");
+  $("langAr").classList.toggle("on", l === "ar");
+  document.querySelectorAll("[data-i]").forEach(el => el.textContent = t(el.dataset.i));
+  document.querySelectorAll("[data-i-html]").forEach(el => el.innerHTML = t(el.dataset.iHtml));
+  $("search").placeholder = t("searchPh");
+  $("chatInput").placeholder = t("chatPh");
+  $("cName").placeholder = t("namePh");
+  $("cAddr").placeholder = t("addrPh");
+  renderCats(); renderMenu(); renderCart(); renderReviews(); renderQuick(); renderMarquee();
+}
+function renderMarquee(){
+  const items = lang === "ar"
+    ? ["طاجين الدجاج","كسكس ملكي","مشويات","بيتزا منصة","أتاي بالنعناع","فطور مغربي","الدفع عند الاستلام","حجز واتساب"]
+    : ["Tajine poulet","Couscous royal","Grillades","Pizza Minassa","Thé à la menthe","Petit déjeuner marocain","Paiement COD","Réservation WhatsApp"];
+  const seq = items.map(i => "<span>" + i + "</span>").join("");
+  $("marquee").innerHTML = seq + seq;
+}
+function renderCats(){
+  $("cats").innerHTML = CATS.map(c =>
+    '<button class="cat' + (cat === c.id ? " on" : "") + '" onclick="cat=\'' + c.id + '\';renderCats();renderMenu()">' + c[lang] + "</button>"
+  ).join("");
+}
+function renderMenu(){
+  const q = ($("search").value || "").toLowerCase().trim();
+  const sort = $("sort").value;
+  let list = MENU.filter(m => (cat === "all" || m.cat === cat) &&
+    (!q || (m.fr + " " + m.ar + " " + m.dfr).toLowerCase().includes(q)));
+  if (sort === "asc") list.sort((a,b) => a.price - b.price);
+  else if (sort === "desc") list.sort((a,b) => b.price - a.price);
+  else list.sort((a,b) => b.pop - a.pop);
+  $("grid").innerHTML = list.length ? list.map(m =>
+    '<article class="card reveal in"><div class="ph"><img loading="lazy" src="' + IMG(m.img) + '" alt="' + m[lang] + '">' +
+    (m.badge ? '<span class="badge">' + m.badge + "</span>" : "") +
+    '<button class="fav' + (favs.includes(m.id) ? " on" : "") + '" onclick="toggleFav(' + m.id + ')" aria-label="Favori"><svg><use href="#i-heart"/></svg></button></div>' +
+    '<div class="body"><h3>' + m[lang] + '</h3><p class="desc">' + (lang === "ar" ? m.dar : m.dfr) + "</p>" +
+    '<div class="tags">' + m.tags.slice(0,2).map(x => "<span>" + x + "</span>").join("") + "</div>" +
+    '<div class="row"><span class="price">' + m.price + ' <small>DH</small></span>' +
+    '<button class="add" onclick="addToCart(' + m.id + ')"><svg><use href="#i-plus"/></svg>' + t("add") + "</button></div></div></article>"
+  ).join("") : '<div class="empty">' + t("empty") + "</div>";
+}
+function toggleFav(id){
+  favs = favs.includes(id) ? favs.filter(f => f !== id) : [...favs, id];
+  localStorage.setItem("minassa-favs", JSON.stringify(favs)); renderMenu();
+}
+function saveCart(){ localStorage.setItem("minassa-cart", JSON.stringify(cart)); }
+function addToCart(id){
+  cart[id] = (cart[id] || 0) + 1; saveCart(); renderCart();
+  toast(dish(id)[lang] + " — " + t("added"));
+}
+function setQty(id, d){
+  cart[id] = (cart[id] || 0) + d;
+  if (cart[id] <= 0) delete cart[id];
+  saveCart(); renderCart();
+}
+function cartTotals(){
+  const items = Object.entries(cart);
+  const count = items.reduce((s,[,q]) => s + q, 0);
+  const sub = items.reduce((s,[id,q]) => s + dish(+id).price * q, 0);
+  const disc = promoOn ? Math.round(sub * 0.10) : 0;
+  const del = sub === 0 ? 0 : (sub - disc >= 150 ? 0 : 15);
+  return {count, sub, disc, del, total: sub - disc + del};
+}
+function renderCart(){
+  const {count, sub, disc, del, total} = cartTotals();
+  $("cartCount").textContent = count;
+  const items = Object.entries(cart);
+  $("cartItems").innerHTML = items.length ? items.map(([id,q]) => {
+    const m = dish(+id);
+    return '<div class="ci"><img src="' + IMG(m.img) + '" alt=""><div><b>' + m[lang] + "</b><small>" + money(m.price) + "</small></div>" +
+      '<div class="qty"><button onclick="setQty(' + m.id + ',-1)">−</button><b>' + q + '</b><button onclick="setQty(' + m.id + ',1)">+</button></div></div>';
+  }).join("") : '<p style="color:var(--muted);text-align:center;padding:2rem 0">' + t("cartEmpty") + "</p>";
+  $("subTotal").textContent = money(sub);
+  $("discRow").style.display = disc ? "flex" : "none";
+  $("discVal").textContent = "−" + money(disc);
+  $("delVal").textContent = sub && del === 0 ? t("freeDel") : money(del);
+  $("grandTotal").textContent = money(total);
+}
+function applyPromo(){
+  promoOn = $("promo").value.trim().toUpperCase() === "MINASSA10";
+  toast(promoOn ? t("promoOk") : t("promoBad")); renderCart();
+}
+function openCart(){ $("drawer").classList.add("open"); $("drawerBg").classList.add("open"); }
+function closeCart(){ $("drawer").classList.remove("open"); $("drawerBg").classList.remove("open"); }
+function checkout(e){
+  e.preventDefault();
+  const {sub, disc, del, total} = cartTotals();
+  if (!sub){ toast(t("orderEmpty")); return false; }
+  const num = "MNS-" + Math.random().toString(36).slice(2,8).toUpperCase();
+  const lines = Object.entries(cart).map(([id,q]) => "• " + dish(+id).fr + " x" + q + " — " + money(dish(+id).price * q));
+  const msg = ["Commande Minassa " + num, ...lines,
+    "Sous-total: " + money(sub),
+    disc ? "Remise MINASSA10: −" + money(disc) : null,
+    "Livraison: " + (del ? money(del) : "Offerte"),
+    "Total: " + money(total),
+    "Paiement: " + $("cPay").value,
+    "Nom: " + $("cName").value,
+    "Téléphone: " + $("cPhone").value,
+    $("cAddr").value ? "Adresse: " + $("cAddr").value : null
+  ].filter(Boolean).join("\n");
+  window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(msg), "_blank");
+  toast(lang === "ar" ? "تم إرسال طلبك " + num : "Commande " + num + " envoyée sur WhatsApp");
+  cart = {}; promoOn = false; $("promo").value = ""; saveCart(); renderCart(); closeCart();
+  return false;
+}
+function submitResa(e){
+  e.preventDefault();
+  const num = "RES-" + Math.random().toString(36).slice(2,8).toUpperCase();
+  const msg = ["Réservation Minassa " + num,
+    "Type: " + $("rType").value,
+    "Date: " + $("rDate").value + " à " + $("rTime").value,
+    "Personnes: " + $("rGuests").value,
+    "Nom: " + $("rName").value,
+    "Téléphone: " + $("rPhone").value,
+    $("rNote").value ? "Note: " + $("rNote").value : null
+  ].filter(Boolean).join("\n");
+  const box = $("resaSuccess");
+  box.style.display = "block";
+  box.textContent = (lang === "ar" ? "تم استلام حجزك " : "Réservation reçue : ") + num + " — " + $("rDate").value + " · " + $("rTime").value + ". " +
+    (lang === "ar" ? "سنؤكد عبر واتساب." : "Confirmation sur WhatsApp dans quelques minutes.");
+  window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(msg), "_blank");
+  return false;
+}
+function renderReviews(){
+  const stars = '<div class="stars">' + "<svg><use href='#i-star'/></svg>".repeat(5) + "</div>";
+  $("reviews").innerHTML = REVIEWS.map(r =>
+    '<article class="review reveal in">' + stars + "<p>“" + r.t[lang] + "”</p><footer>" +
+    '<span class="avatar">' + r.n[0] + "</span><span><b>" + r.n + "</b><small>" + r.c[lang] + "</small></span></footer></article>"
+  ).join("");
+}
+/* ---------- AI assistant (client-side recommendation engine) ---------- */
+const QUICK = {
+  fr:["Plat populaire","Moins de 50 DH","Végétarien","Épicé","Pour la famille","Petit déjeuner","Un dessert","Réserver une table"],
+  ar:["طبق مشهور","أقل من 50 درهم","نباتي","حار","للعائلة","فطور","حلوى","احجز طاولة"]
+};
+function renderQuick(){
+  $("quick").innerHTML = QUICK[lang].map(q => '<button onclick="askAI(\'' + q.replace(/'/g,"") + '\')">' + q + "</button>").join("");
+}
+function bubble(text, who){
+  const d = document.createElement("div");
+  d.className = "msg " + who; d.textContent = text;
+  $("msgs").appendChild(d); $("msgs").scrollTop = $("msgs").scrollHeight;
+  return d;
+}
+function recoCard(m){
+  const d = document.createElement("div");
+  d.className = "reco";
+  d.innerHTML = '<img src="' + IMG(m.img) + '" alt=""><div><b>' + m[lang] + "</b><small>" + money(m.price) + " · " + (lang === "ar" ? m.dar : m.dfr) + '</small></div>' +
+    '<button class="add" onclick="addToCart(' + m.id + ')"><svg><use href="#i-plus"/></svg>' + t("add") + "</button>";
+  $("msgs").appendChild(d); $("msgs").scrollTop = $("msgs").scrollHeight;
+}
+function recommend(text){
+  const s = text.toLowerCase();
+  const has = (...ws) => ws.some(w => s.includes(w));
+  if (has("réserv","reserv","table","حجز","طاولة","غرفة","chambre","hotel","hôtel","فندق")){
+    return {reply: lang === "ar"
+      ? "بكل سرور! يمكنك الحجز من قسم الحجز أسفل الصفحة، أو مباشرة عبر واتساب على 0684 338 949. نؤكد في دقائق."
+      : "Avec plaisir ! Réservez dans la section Réservation ci-dessous, ou directement sur WhatsApp au 0684 338 949. Confirmation en quelques minutes.", list:[]};
+  }
+  if (has("horaire","ouvert","heure","وقت","مفتوح","ساعة")){
+    return {reply: lang === "ar" ? "المقهى والمطعم مفتوحان كل يوم من 08:00 إلى 23:00، واستقبال الفندق 24/24." : "Le café et le restaurant sont ouverts tous les jours de 08h à 23h. Réception de l'hôtel 24h/24.", list:[]};
+  }
+  if (has("livraison","cod","paiement","توصيل","دفع","استلام")){
+    return {reply: lang === "ar" ? "نعم! التوصيل داخل الفقيه بن صالح بـ15 درهم (مجاني فوق 150 درهم) والدفع عند الاستلام." : "Oui ! Livraison à Fquih Ben Salah : 15 DH, offerte dès 150 DH d'achat, paiement à la livraison (COD).", list:[]};
+  }
+  let pool = [...MENU];
+  const budgetMatch = s.match(/(\d{2,3})/);
+  const budget = budgetMatch ? +budgetMatch[1] : null;
+  const wants = [];
+  if (has("végétarien","vegetarien","نباتي","خضار","sans viande")){ pool = pool.filter(m => m.tags.includes("vegetarien")); wants.push(lang==="ar"?"نباتي":"végétarien"); }
+  if (has("épicé","epice","حار","piment","spicy")){ pool = pool.filter(m => m.tags.includes("epice")); wants.push(lang==="ar"?"حار":"épicé"); }
+  if (has("léger","leger","خفيف","light","healthy","صحي")){ pool = pool.filter(m => m.tags.includes("leger")); wants.push(lang==="ar"?"خفيف":"léger"); }
+  if (has("famille","عائلة","enfants","groupe","partager")){ pool = pool.filter(m => m.tags.includes("famille")); wants.push(lang==="ar"?"للعائلة":"familial"); }
+  if (has("viande","لحم","grill","مشوي","brochette")){ pool = pool.filter(m => m.cat === "grill" || m.tags.includes("viande")); wants.push(lang==="ar"?"لحم مشوي":"grillades"); }
+  if (has("poisson","سمك")){ pool = pool.filter(m => m.tags.includes("poisson")); wants.push(lang==="ar"?"سمك":"poisson"); }
+  if (has("dessert","حلو","sucré","gateau","gâteau")){ pool = pool.filter(m => m.cat === "dessert" || m.tags.includes("dessert")); wants.push(lang==="ar"?"حلوى":"dessert"); }
+  if (has("petit déjeuner","petit dejeuner","فطور","matin","breakfast")){ pool = pool.filter(m => m.cat === "petitdej"); wants.push(lang==="ar"?"فطور":"petit déjeuner"); }
+  if (has("pizza","بيتزا","burger","برغر","tacos","طاكوس")){ pool = pool.filter(m => m.cat === "pizza"); wants.push("pizza/burger"); }
+  if (has("boisson","jus","عصير","café","cafe","قهوة","thé","أتاي","شاي")){ pool = pool.filter(m => m.cat === "boisson"); wants.push(lang==="ar"?"مشروب":"boisson"); }
+  if (has("marocain","مغربي","tajine","طاجين","couscous","كسكس","traditionnel")){ pool = pool.filter(m => m.cat === "marocain"); wants.push(lang==="ar"?"مغربي":"marocain"); }
+  if (budget){ pool = pool.filter(m => m.price <= budget); wants.push((lang==="ar"?"أقل من ":"moins de ") + budget + " DH"); }
+  if (!pool.length) pool = [...MENU].sort((a,b) => a.price - b.price).slice(0,6);
+  pool.sort((a,b) => (b.pop + (budget ? (budget - b.price) / 4 : 0)) - (a.pop + (budget ? (budget - a.price) / 4 : 0)));
+  const list = pool.slice(0,3);
+  const intro = wants.length
+    ? (lang === "ar" ? "حسب طلبك (" + wants.join("، ") + ")، هذه أفضل اقتراحاتي:" : "Pour « " + wants.join(", ") + " », voici mes meilleures suggestions :")
+    : (lang === "ar" ? "هذه أشهر أطباقنا التي يحبها الزبناء:" : "Voici les plats préférés de nos clients :");
+  const outro = lang === "ar" ? "اضغط «أضف» لوضعها في السلة، أو قل لي ميزانيتك لاقتراح أدق." : "Cliquez « Ajouter » pour les mettre au panier, ou donnez-moi un budget pour affiner.";
+  return {reply: intro, list, outro};
+}
+function askAI(text){
+  bubble(text, "me");
+  const typing = bubble(lang === "ar" ? "منصة الذكي يفكر…" : "Minassa IA réfléchit…", "bot");
+  setTimeout(() => {
+    typing.remove();
+    const r = recommend(text);
+    bubble(r.reply, "bot");
+    r.list.forEach(recoCard);
+    if (r.outro) bubble(r.outro, "bot");
+  }, 650);
+}
+function sendChat(e){
+  e.preventDefault();
+  const v = $("chatInput").value.trim();
+  if (!v) return false;
+  $("chatInput").value = "";
+  askAI(v);
+  return false;
+}
+let toastTimer;
+function toast(msg){
+  const el = $("toast"); el.textContent = msg; el.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+/* init */
+(function init(){
+  const times = [];
+  for (let h = 8; h <= 23; h++){ times.push(String(h).padStart(2,"0") + ":00"); if (h < 23) times.push(String(h).padStart(2,"0") + ":30"); }
+  $("rTime").innerHTML = times.map(x => "<option" + (x === "20:00" ? " selected" : "") + ">" + x + "</option>").join("");
+  $("rDate").min = new Date().toISOString().slice(0,10);
+  $("rDate").value = $("rDate").min;
+  setLang(lang);
+  bubble(lang === "ar"
+    ? "مرحبا بك في منصة! أنا مساعدك الذكي. قل لي ماذا تشتهي أو ميزانيتك، وسأقترح عليك الطبق المناسب."
+    : "Bienvenue chez Minassa ! Je suis votre assistant IA. Dites-moi votre envie ou votre budget, je vous propose le plat parfait.", "bot");
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add("in"); }), {threshold:.12});
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeCart(); });
+})();
+</script>
+</body>
+</html>
